@@ -83,3 +83,6 @@ legend { padding: 0 0 .65rem; color: var(--muted); }
   .section-bar { grid-template-columns: 1fr auto; }
   .plate { border-left: 0; border-top: 1px solid var(--line); border-radius: 0 0 .45rem .45rem; }
 }
+@media (forced-colors: active) {
+  .plate figcaption i, .diagram { forced-color-adjust: none; }
+}
