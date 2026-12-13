@@ -57,7 +57,10 @@ function Header() {
     const update = () => {
       const readingLine = header.current.offsetHeight + Math.min(window.innerHeight * .25, 160)
       const atBottom = window.scrollY > 0 && Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight
-      setActive(atBottom ? routes.at(-1).id : sections.findLast(section => section.getBoundingClientRect().top <= readingLine)?.id ?? 'inicio')
+      const target = sections.find(section => '#' + section.id === window.location.hash)
+      const targetVisible = target && target.getBoundingClientRect().top >= 0 && target.getBoundingClientRect().top < window.innerHeight
+      const bottomId = targetVisible ? target.id : routes.at(-1).id
+      setActive(atBottom ? bottomId : sections.findLast(section => section.getBoundingClientRect().top <= readingLine)?.id ?? 'inicio')
     }
     const schedule = () => {
       if (frame !== undefined) return
