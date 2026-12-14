@@ -4,7 +4,7 @@ import { axe, doubleType, noOverflow, problems, section } from './support.js'
 const widths = [360, 390, 414, 600, 768, 1024, 1280, 1440, 1920]
 
 async function wholeHeaderLabels(page) {
-  const fragments = await page.locator('.brand, .desktop-nav a:visible').evaluateAll(links => links.map(link =>
+  const fragments = await page.locator('.brand, .desktop-nav a:visible, .mobile-menu summary:visible, .mobile-menu[open] a:visible').evaluateAll(links => links.map(link =>
     [...link.childNodes].filter(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim()).map(node => {
       const range = document.createRange()
       range.selectNodeContents(node)
@@ -25,6 +25,12 @@ for (const width of widths) {
     await doubleType(page)
     await noOverflow(page)
     await wholeHeaderLabels(page)
+    const menu = page.locator('.mobile-menu summary')
+    if (await menu.isVisible()) {
+      await menu.press('Enter')
+      await wholeHeaderLabels(page)
+      await noOverflow(page)
+    }
   })
 }
 
