@@ -1,31 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
+import { decodeLayout, layoutLink, layouts, powerPath } from './drivetrain.js'
+import { Atlas, Comparison } from './Atlas.jsx'
+import Learn from './Learn.jsx'
+import { useReading } from './reading.js'
+import Viewer from './Viewer.jsx'
+import CurveLab from './CurveLab.jsx'
+import GearLab from './GearLab.jsx'
+import Differential from './Differential.jsx'
+import GripLab from './GripLab.jsx'
+import Journal from './Journal.jsx'
+import OfflineNotice from './OfflineNotice.jsx'
 import './App.css'
+import './Cinema.css'
+import './Curve.css'
 
 const routes = [
   { id: 'inicio', label: 'Início' },
   { id: 'tracoes', label: 'Trações' },
+  { id: 'comparar', label: 'Comparar' },
+  { id: 'atlas', label: 'Atlas' },
+  { id: 'curva', label: 'Curvas' },
+  { id: 'relacoes', label: 'Relações' },
+  { id: 'diferencial', label: 'Diferencial' },
+  { id: 'aderencia', label: 'Aderência' },
+  { id: 'revisao', label: 'Revisão' },
+  { id: 'caderno', label: 'Caderno' },
   { id: 'notas', label: 'Notas' },
-]
-
-const layouts = [
-  {
-    id: 'fwd', code: 'FWD', label: 'Dianteira', front: true, rear: false,
-    lead: 'O eixo dianteiro puxa.',
-    description: 'As rodas dianteiras recebem a força do motor e também direcionam o carro.',
-    application: 'É comum em compactos, onde um conjunto dianteiro pode liberar espaço na cabine.',
-  },
-  {
-    id: 'rwd', code: 'RWD', label: 'Traseira', front: false, rear: true,
-    lead: 'O eixo traseiro empurra.',
-    description: 'As rodas traseiras recebem a força do motor; o eixo dianteiro fica responsável pela direção.',
-    application: 'É usada em alguns esportivos e utilitários. A posição do motor varia conforme o projeto.',
-  },
-  {
-    id: 'awd', code: 'AWD', label: 'Integral', front: true, rear: true,
-    lead: 'Os dois eixos podem tracionar.',
-    description: 'O sistema pode enviar força aos dois eixos. A divisão do torque depende do sistema e das condições de uso.',
-    application: 'Pode ajudar na motricidade em piso escorregadio, mas não substitui pneus adequados nem garante menor distância de frenagem.',
-  },
 ]
 
 const resources = [
@@ -141,8 +141,23 @@ function Diagram({ front, rear }) {
 }
 
 function App() {
-  const [selected, setSelected] = useState('fwd')
-  const layout = layouts.find(({ id }) => selected === id)
+  const [layout, setLayout] = useState(() => decodeLayout(new URL(location.href)))
+  const { preferences, updatePreferences, reduced, stored } = useReading()
+
+  useEffect(() => {
+    function restore() {
+      setLayout(decodeLayout(new URL(location.href)))
+    }
+    window.addEventListener('popstate', restore)
+    return () => window.removeEventListener('popstate', restore)
+  }, [])
+
+  function selectLayout(next) {
+    setLayout(next)
+    const url = layoutLink(location.href, next.id)
+    url.hash = location.hash
+    history.replaceState(null, '', url)
+  }
 
   return (
     <>
@@ -152,27 +167,38 @@ function App() {
         <section className="hero wrap" id="inicio" tabIndex={-1} aria-labelledby="titulo">
           <p className="label eyebrow"><span /> Guia de bolso <span className="divider">/</span> Dinâmica veicular</p>
           <div className="hero-grid">
-            <h1 id="titulo">De onde vem<br /> <em>a tração?</em></h1>
+            <h1 id="titulo"><span>De onde vem</span> <em>a tração?</em></h1>
             <div className="hero-intro">
               <p>Dianteira, traseira ou integral? Veja quais rodas recebem força em cada configuração.</p>
               <a className="cta" href="#tracoes">Explorar trações <span aria-hidden="true">↓</span></a>
             </div>
+          </div>
+          <div className="hero-index" aria-label="Configurações no guia">
+            {layouts.map(item => <a key={item.id} href={layoutLink(location.href, item.id).href} onClick={event => {
+              if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+              event.preventDefault()
+              history.pushState(null, '', event.currentTarget.href)
+              setLayout(item)
+              const target = document.getElementById('tracoes')
+              target.focus({ preventScroll: true })
+              target.scrollIntoView()
+            }}><b>{item.code}</b><span>{item.label}</span></a>)}
           </div>
         </section>
         <section className="explorer wrap" id="tracoes" tabIndex={-1} aria-labelledby="explorar">
           <div className="section-bar">
             <p className="label">01 / Visualizador</p>
             <h2 id="explorar">Caminho da força</h2>
-            <p className="label section-index">Vista superior</p>
+            <p className="label section-index">Esquema conceitual</p>
           </div>
           <div className="console">
             <div className="controls">
               <fieldset>
                 <legend className="label">Selecione uma configuração</legend>
-                {layouts.map(({ id, code, label }) => (
-                  <label className="choice" key={id}>
-                    <input type="radio" name="tracao" value={id} checked={selected === id} onChange={() => setSelected(id)} />
-                    <span className="choice-body"><span className="code">{code}</span> {label}</span>
+                {layouts.map(item => (
+                  <label className="choice" key={item.id}>
+                    <input type="radio" name="tracao" value={item.id} checked={layout.id === item.id} onChange={() => selectLayout(item)} />
+                    <span className="choice-body"><span className="code">{item.code}</span> {item.label}</span>
                   </label>
                 ))}
               </fieldset>
@@ -184,16 +210,36 @@ function App() {
             </div>
             <figure className="plate">
               <div className="plate-header label"><span>Esquema / {layout.code}</span><span>Frente ←</span></div>
-              <Diagram front={layout.front} rear={layout.rear} />
+              <Viewer key={String(reduced)} layout={layout} reduced={reduced} diagram={<Diagram front={layout.front} rear={layout.rear} />} />
               <figcaption className="label"><span><i /> Eixo motriz</span><span><i /> Eixo sem tração</span></figcaption>
             </figure>
           </div>
+          <div className="power-path">
+            <h3>Do motor aos eixos</h3>
+            <ol>{powerPath(layout).map(part => <li key={part.id}><strong>{part.label}</strong><p>{part.detail}</p></li>)}</ol>
+          </div>
         </section>
+        <Comparison />
+        <Atlas />
+        <CurveLab />
+        <GearLab />
+        <Differential />
+        <GripLab />
+        <Learn />
+        <Journal />
         <section className="notes wrap" id="notas" tabIndex={-1} aria-labelledby="notas-title">
-          <p className="label">02 / Leitura do esquema</p>
+          <p className="label">10 / Leitura do esquema</p>
           <div>
             <h2 id="notas-title">Um mapa, não uma medição.</h2>
             <p>O esquema indica quais eixos podem receber força. Ele não mede a distribuição de torque, não simula desempenho e não representa um modelo específico.</p>
+            <fieldset className="preferences">
+              <legend>Ajustes de leitura</legend>
+              <label><input type="checkbox" checked={preferences.large} onChange={e => updatePreferences('large', e.target.checked)} /> Texto ampliado</label>
+              <label><input type="checkbox" checked={preferences.contrast} onChange={e => updatePreferences('contrast', e.target.checked)} /> Contraste reforçado</label>
+              <label><input type="checkbox" checked={preferences.motion} onChange={e => updatePreferences('motion', e.target.checked)} /> Reduzir movimento</label>
+              <p>Os ajustes são locais ao navegador. A preferência do sistema por movimento reduzido sempre prevalece.</p>
+              {!stored && <p role="status">Armazenamento indisponível. Os ajustes valem só nesta página.</p>}
+            </fieldset>
             <details>
               <summary>Links do protótipo original</summary>
               <ul>{resources.map(([label, url]) => <li key={url}><a href={url}>{label}</a></li>)}</ul>
@@ -202,6 +248,7 @@ function App() {
         </section>
       </main>
       <footer className="footer"><div className="wrap"><p className="label">Rota 03 / Guia automotivo</p><a href="#inicio">Voltar ao início ↑</a></div></footer>
+      <OfflineNotice />
     </>
   )
 }

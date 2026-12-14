@@ -1,0 +1,75 @@
+.grip-layout {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.8rem, 3vw, 1.7rem);
+}
+.grip-chart {
+  background: var(--dark);
+  padding: .8rem;
+  border: 1px solid var(--line);
+}
+.grip-chart figcaption {
+  font-weight: 750;
+}
+.grip-chart p {
+  color: var(--muted);
+}
+.grip-chart ul {
+  list-style: none;
+  padding: 0;
+  margin-block: .8rem;
+  display: grid;
+  gap: .5rem;
+}
+.grip-chart li {
+  display: grid;
+  grid-template-columns: 4ch minmax(0, 1fr);
+  align-items: center;
+  gap: .5rem;
+}
+.grip-track {
+  position: relative;
+  height: .85rem;
+  border: 1px solid var(--line);
+}
+.grip-track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+.grip-track::after {
+  content: '';
+  position: absolute;
+  inset: -.2rem auto -.2rem var(--request);
+  border-left: 2px solid var(--ink);
+}
+.grip-cap, .grip-key span:first-child::before {
+  background: repeating-linear-gradient(135deg, var(--muted) 0 2px, var(--dark) 2px 5px);
+}
+.grip-used, .grip-key span:last-child::before {
+  background: var(--accent);
+}
+.grip-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  color: var(--muted);
+}
+.grip-key span::before {
+  content: '';
+  display: inline-block;
+  width: .75rem;
+  height: .65rem;
+  margin-inline-end: .35rem;
+}
+.grip-table {
+  margin-block: .7rem;
+}
+@media (width < 46rem) {
+  .grip-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grip-table th, .grip-table td {
+    padding-inline: .22rem;
+  }
+}

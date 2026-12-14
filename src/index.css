@@ -1,19 +1,24 @@
 :root {
   color: #f4f6ff;
-  background: #131921;
+  background: #0e1010;
+  color-scheme: dark;
   font: 1rem/1.55 system-ui, sans-serif;
   --ink: #f4f6ff;
   --muted: #b5c2ce;
-  --surface: #1c2430;
+  --surface: #191d1d;
+  --panel-light: #242c27;
   --line: #546374;
   --accent: #d8ffa4;
-  --dark: #131921;
+  --dark: #0e1010;
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   --gutter: clamp(1rem, 5vw, 5rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 5.1rem; }
-body { margin: 0; }
+body { margin: 0; overflow-wrap: anywhere; }
+html[data-large="true"] { font-size: 120%; }
+html[data-contrast="true"] { --muted: #e6ece7; --line: #9ca9a2; --accent: #e7ffbf; }
+html[data-motion="true"] { scroll-behavior: auto; }
 a { color: inherit; text-underline-offset: .22em; }
 p, h1, h2, h3, figure, fieldset, ul { margin: 0; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }

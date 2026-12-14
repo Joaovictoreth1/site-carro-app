@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "Rota 03 — Guia visual das trações",
+  "short_name": "Rota 03",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0e1010",
+  "background_color": "#0e1010",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
