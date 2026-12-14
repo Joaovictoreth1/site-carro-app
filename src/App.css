@@ -5,11 +5,13 @@
 .header { position: sticky; z-index: 2; top: 0; border-bottom: 1px solid var(--line); background: var(--dark); }
 .header-inner, .footer > div { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
 .header-inner { min-height: 4rem; }
-.brand { display: inline-flex; align-items: center; gap: .35rem; font: 850 1.15rem/1 var(--mono); text-decoration: none; }
+.brand { display: inline-flex; flex-shrink: 0; align-items: center; gap: .35rem; font: 850 1.15rem/1 var(--mono); text-decoration: none; white-space: nowrap; }
 .brand span { display: grid; place-items: center; width: 1.85rem; height: 1.85rem; margin-right: .15rem; border-radius: .25rem; background: var(--accent); color: var(--dark); font-size: 1.2rem; }
 .brand b { color: var(--accent); }
 .header-index { color: var(--muted); }
 .header nav { display: flex; gap: clamp(.65rem, 3vw, 2.3rem); }
+.header .desktop-nav nav { flex-wrap: wrap; justify-content: center; gap: 0 clamp(.65rem, 1.35vw, 1.2rem); }
+.desktop-nav a { white-space: nowrap; }
 .header nav a, .mobile-menu summary { display: flex; align-items: center; min-height: 44px; font-size: .92rem; font-weight: 700; text-decoration: none; }
 .header nav a:hover, .header nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
 .header nav a[aria-current] { color: var(--accent); }

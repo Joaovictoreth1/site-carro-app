@@ -430,9 +430,6 @@ input[type="checkbox"], input[type="radio"] {
   }
 }
 @media (width < 60rem) {
-  .header nav {
-    gap: .8rem;
-  }
   .header-index {
     display: none;
   }

@@ -3,6 +3,17 @@ import { axe, doubleType, noOverflow, problems, section } from './support.js'
 
 const widths = [360, 390, 414, 600, 768, 1024, 1280, 1440, 1920]
 
+async function wholeHeaderLabels(page) {
+  const fragments = await page.locator('.brand, .desktop-nav a:visible').evaluateAll(links => links.map(link =>
+    [...link.childNodes].filter(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim()).map(node => {
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      return range.getClientRects().length
+    }),
+  ).flat())
+  expect(fragments.every(count => count === 1)).toBe(true)
+}
+
 for (const width of widths) {
   test('Rota 03 fits at ' + width + 'px with standard and doubled computed text', async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
@@ -10,8 +21,10 @@ for (const width of widths) {
     await page.goto('./')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('De onde vem a tração?')
     await noOverflow(page)
+    await wholeHeaderLabels(page)
     await doubleType(page)
     await noOverflow(page)
+    await wholeHeaderLabels(page)
   })
 }
 
