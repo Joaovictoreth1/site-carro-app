@@ -1,0 +1,36 @@
+import { expect, test } from '@playwright/test'
+import { axe, doubleType, noOverflow, section } from './support.js'
+
+test('differential exposes counterrotation and exchanges wheel readings without changing the mean', async ({ page }) => {
+  await page.goto('./#diferencial')
+  const lab = section(page, 'diferencial')
+  const counter = lab.getByRole('button', { name: 'Porta-satélites parado' })
+  const read = term => lab.locator('.diff-reading').filter({ hasText: term }).locator('dd')
+  await counter.click()
+  await expect(counter).toHaveAttribute('aria-pressed', 'true')
+  await expect(read('Roda esquerda')).toContainText('-30 rpm')
+  await expect(read('Roda esquerda')).toContainText('Sentido negativo')
+  await expect(read('Roda direita')).toContainText('30 rpm')
+  await expect(read('Porta-satélites')).toContainText('Parado')
+  await lab.getByRole('button', { name: 'Trocar os giros de lado' }).click()
+  await expect(read('Roda direita')).toContainText('Sentido negativo')
+  await expect(read('Roda esquerda')).toContainText('Sentido positivo')
+  await expect(lab.locator('.diff-equation')).toHaveText('Média das rodas: 0 rpm. Diferença entre as rodas: 60 rpm.')
+})
+
+test('keyboard controls update wheel stops, fit mobile with enlarged text and satisfy axe', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('./#diferencial')
+  const lab = section(page, 'diferencial')
+  await lab.getByRole('button', { name: 'Uma roda parada' }).press('Enter')
+  const carrier = lab.getByRole('slider', { name: 'Giro do porta-satélites' })
+  await expect(carrier).toHaveAttribute('aria-valuetext', '60 rpm')
+  await carrier.press('ArrowRight')
+  await expect(carrier).toHaveAttribute('aria-valuetext', '65 rpm')
+  const left = lab.locator('.diff-reading').filter({ hasText: 'Roda esquerda' })
+  await expect(left.locator('dd')).toContainText('5 rpm')
+  await lab.getByText('O que a média indica?', { exact: true }).press('Enter')
+  await axe(page)
+  await doubleType(page)
+  await noOverflow(page)
+})
