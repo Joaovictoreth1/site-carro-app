@@ -15,9 +15,10 @@ npm run dev
 Abra o endereço exibido no terminal. Antes de publicar, rode
 `npm run lint` e `npm run build`; o resultado está em `dist/`.
 
-Para conferir o resultado local, rode `npm run preview`. O fluxo atual
-do GitHub Pages envia os arquivos-fonte em vez de `dist/`; não use esse
-deploy como validação do build.
+Para conferir o resultado local, rode `npm run preview`. No GitHub Pages,
+o workflow compila e publica somente `dist/`. Use **GitHub Actions** como
+origem em **Settings → Pages**. O build usa caminhos relativos para servir
+o mesmo artefato na raiz ou no subdiretório do repositório.
 
 Na revisão, use Tab para chegar ao seletor e as setas para mudar de
 configuração. Navegue até Trações ou Notas e confira o destaque da seção
