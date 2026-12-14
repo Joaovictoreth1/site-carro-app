@@ -1,13 +1,28 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="pt-BR">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend-app</title>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compare a tração dianteira, traseira e integral em um guia visual dos eixos motrizes.">
+    <meta name="theme-color" content="#0e1010">
+    <title>Rota 03 — Guia visual das trações</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Rota 03 — Guia visual das trações</h1>
+        <p>O visualizador interativo precisa de JavaScript. Compare os eixos motrizes abaixo.</p>
+        <dl>
+          <dt>FWD · Dianteira</dt><dd>As rodas da frente recebem torque de propulsão.</dd>
+          <dt>RWD · Traseira</dt><dd>As rodas de trás recebem torque de propulsão.</dd>
+          <dt>AWD · Integral</dt><dd>Os dois eixos podem receber torque de propulsão.</dd>
+        </dl>
+        <p>O guia não mede a distribuição de torque nem representa um veículo específico.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+  color: #f4f6ff;
+  background: #0e1010;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+main {
+  margin: clamp(1rem, 8vw, 8rem);
+  max-width: 40rem;
+}
+main > p:first-child {
+  font-family: ui-monospace, monospace;
+  color: #d8ffa4;
+}
+h1 {
+  font-size: clamp(2rem, 7vw, 5rem);
+  line-height: 1;
+}
+a {
+  color: #d8ffa4;
+}
+:focus-visible {
+  outline: 3px solid #d8ffa4;
+  outline-offset: 4px;
+}

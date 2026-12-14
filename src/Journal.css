@@ -1,0 +1,57 @@
+.journal-list {
+  list-style: none;
+  padding: 0;
+  margin-block: .85rem 0;
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.journal-entry {
+  display: grid;
+  gap: .3rem;
+  align-content: start;
+  background: var(--dark);
+  border: 1px solid var(--line);
+  padding: clamp(.75rem, 2vw, 1.3rem);
+}
+.journal-entry textarea, .journal-import input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: .5rem;
+}
+.journal-entry textarea {
+  resize: vertical;
+}
+.journal-import {
+  width: min(100%, 34rem);
+  margin-block-end: .7rem;
+}
+.journal-note {
+  white-space: pre-wrap;
+}
+.note-count {
+  color: var(--muted);
+}
+.button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.journal-print {
+  display: none;
+}
+@media print {
+  body:has(.journal) :is(.hero, .explorer, .chapter-section:not(.journal), .notes, .journal-list, .journal-tools) {
+    display: none;
+  }
+  .journal-print {
+    display: block;
+  }
+  .journal-print li {
+    break-inside: avoid;
+    margin-block: .4rem;
+  }
+}
